@@ -1,0 +1,21 @@
+$ make
+nvcc -O3 -I./include -c src/main.cpp -o obj/main.o
+nvcc -O3 -I./include -c src/GpuSession.cu -o obj/GpuSession.o
+nvcc -O3 -I./include -c src/cudnn_filters.cu -o obj/cudnn_filters.o
+nvcc obj/main.o obj/GpuSession.o obj/cudnn_filters.o -o edge_detection -lcudart -lcudnn
+Build completed successfully.
+
+$ ./edge_detection --input data/Lena.png --output data/Lena_edge.png
+[INFO] Edge Detection using cuDNN framework initialized.
+[INFO] Reading input image: data/Lena.png
+[INFO] Image loaded successfully. Dimensions: 512x512 | Channels: 1
+[INFO] Initializing cuDNN Context...
+[INFO] Setting up filter tensor descriptor for Sobel operator (3x3)...
+[INFO] Allocating pinned Host memory for optimized Host/Device copies...
+[INFO] Beginning CUDA Graph execution capture...
+[INFO] Captured CUDA graph successfully instantiated.
+[INFO] Executing CUDA graph on GPU...
+[INFO] Execution time: 1.15 ms
+[INFO] Transferring results to Host memory...
+[INFO] Saving image output: data/Lena_edge.png
+[INFO] Resource cleanup completed. Exiting.
